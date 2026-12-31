@@ -57,7 +57,9 @@ public class MainActivity extends Activity {
                     byte[] buf=new byte[1024*1024]; int n; long total=0;
                     while((n=in.read(buf))!=-1){ out.write(buf,0,n); total+=n; }
                     out.flush();
-                    runOnUiThread(()->{ modelFile=target; status.setText("已导入："+displayName(uri)+"（"+(total/1024/1024)+" MB）。点击加载。"); load.setEnabled(true); });
+                    final long totalBytes = total;
+                    final String pickedName = displayName(uri);
+                    runOnUiThread(()->{ modelFile=target; status.setText("已导入："+pickedName+"（"+(totalBytes/1024/1024)+" MB）。点击加载。"); load.setEnabled(true); });
                 } catch(Exception e) { runOnUiThread(()->status.setText("导入失败："+e.getMessage())); }
             });
         }
